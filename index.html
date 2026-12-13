@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chicken Cross">
+<link rel="apple-touch-icon" id="appIcon" href="data:,">
+<link rel="icon" id="favIcon" href="data:,">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0e1829">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1829">
 <meta name="color-scheme" content="dark">
@@ -476,6 +482,7 @@ body.chat-on .chat{display:flex}
 .maint-ico{font-size:48px}.maint-card h2{margin:10px 0 8px;font-size:24px}.maint-card p{color:#c5d3ea;line-height:1.5;margin:0 0 12px;white-space:pre-wrap}.maint-card small{color:#7f93b3}
 #chatIn:disabled{opacity:.6}
 @media (max-width:900px){.annbar{margin:0 0 8px;font-size:13px}}
+
 /* ===== MOBILE / TOUCH LAYER ===== */
 @media (hover:hover) and (pointer:fine){
  .tbtn:hover,.gbb:hover{background:var(--p2);border-color:var(--bd2)}
@@ -567,6 +574,48 @@ input,select,textarea{font-size:16px}
 body.in-room #skillTip{display:none!important}
 @media (max-width:900px){#roomBar.roombar{bottom:8px;gap:8px}#roomBar #rbName{max-width:120px;font-size:12px}#roomBar #rbInfo{font-size:10px}#rPlayers.rplayers{top:8px;left:8px}
  .panel.inroom.potroom{background:none;border:0;padding:0;min-height:0;box-shadow:none}}
+/* ===== PHONE APP LAYOUT (v12) ===== */
+.mbet{display:none}
+.cfgsheet,.cs-scrim{display:none}
+@media(max-width:900px){
+ .gamebar{display:none}
+ .stagewrap{height:calc(100dvh - var(--th) - var(--abh,180px) - 22px - env(safe-area-inset-top));max-height:none;min-height:300px}
+ .main{padding-bottom:calc(var(--abh,180px) + 16px)}
+ .panel{border:0;background:none;padding:0;box-shadow:none;min-height:0}
+ .mbet{display:grid;grid-template-columns:44px 44px 1fr 44px 44px;gap:6px;margin-bottom:10px}
+ .mbet button{height:44px;border-radius:12px;background:var(--p2,#1a2740);border:1px solid var(--bd2);color:#dbe3f2;font-weight:800;font-size:18px}
+ .mbet button:active{transform:scale(.94)}
+ .mbv{display:flex;align-items:center;gap:4px;height:44px;border-radius:12px;background:#0a1222;border:1px solid var(--bd2);padding:0 12px;min-width:0}
+ .mbv:focus-within{border-color:var(--bl,#2f7bff)}
+ .mbv span{color:#7f93b3;font-weight:800}
+ .mbv input{flex:1;min-width:0;width:100%;background:none;border:0;outline:none;color:#fff;font-weight:800;font-size:18px;text-align:center;font-variant-numeric:tabular-nums;padding:0}
+ .locked .mbet,.inroom.potroom .mbet{display:none}
+ #info{min-height:40px;display:flex;align-items:center}
+ .cs-scrim{display:block;position:fixed;inset:0;z-index:44;background:rgba(4,8,16,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+ .cfgsheet{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:45;max-height:86dvh;background:#0f1829;border-top:1px solid var(--bd2);border-radius:20px 20px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.6);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.3,1);padding-bottom:env(safe-area-inset-bottom)}
+ body.cs-open .cfgsheet{transform:none}body.cs-open .cs-scrim{opacity:1;pointer-events:auto}
+ .cs-h{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px;position:relative}
+ .cs-h::before{content:'';position:absolute;top:6px;left:50%;width:40px;height:4px;border-radius:3px;background:rgba(255,255,255,.2);transform:translateX(-50%)}
+ .cs-h b{font-size:17px}
+ .cs-h button{height:40px;padding:0 18px;border-radius:11px;background:var(--bl,#2f7bff);color:#fff;font-weight:800;border:0}
+ .cs-body{overflow:auto;overscroll-behavior:contain;padding:0 14px 16px;display:flex;flex-direction:column;gap:12px}
+ .cs-body .cfg{display:block}
+ .cfgsheet.inroom .cfg:not(#cfgBet){display:none}.cfgsheet.inroom.potroom #cfgBet{display:none}
+ .quick button,.bets-tabs button{min-height:40px}
+ .modes button,.risks button,.maps button{min-height:52px}
+ #bMenu{width:40px;height:40px}
+ #chatClose{width:40px;height:40px}
+ .skilltip{font-size:11px;padding:6px 10px;bottom:10px}
+ .popup{max-width:84%}
+}
+@media(max-width:900px) and (orientation:landscape) and (max-height:520px){
+ .stagewrap{height:calc(100dvh - var(--th) - 24px);min-height:200px}
+ .main{padding-bottom:16px}
+ .mbet{grid-template-columns:40px 1fr 40px;gap:5px;margin-bottom:8px}.mbet #mHalf,.mbet #mDbl{display:none}.mbet button,.mbv{height:40px}
+ .cfgsheet{left:auto;right:0;top:0;width:min(420px,70vw);max-height:none;border-radius:20px 0 0 20px;transform:translateX(105%)}
+}
+@media(max-width:900px){.toast{top:auto;bottom:calc(var(--abh,180px) + 14px + env(safe-area-inset-bottom));transform:translate(-50%,16px);max-width:calc(100% - 32px);width:max-content;text-align:center}}
+@media(max-width:900px) and (orientation:landscape) and (max-height:520px){.toast{bottom:18px;left:calc((100% - 250px)/2)}}
 </style>
 
 </head>
@@ -606,6 +655,7 @@ body.in-room #skillTip{display:none!important}
   <div class="sd-sec"><div class="sd-h">Account</div>
    <button class="sd-it" data-act="wallet"><i>💳</i><span>Wallet</span></button>
    <button class="sd-it" data-act="stats"><i>📊</i><span>Statistics</span></button>
+   <button class="sd-it" data-act="help"><i>❔</i><span>How to play</span></button>
    <button class="sd-it" data-act="music"><i>🎵</i><span>Music</span><em class="sd-tg" id="sdMusicTg">ON</em></button>
    <button class="sd-it" data-act="sound"><i>🔊</i><span>Sound</span><em class="sd-tg" id="sdSoundTg">ON</em></button></div>
   <div class="sd-foot">Made by Taylan Gurcan<br>Fake money only</div>
@@ -646,7 +696,7 @@ body.in-room #skillTip{display:none!important}
       </div>
      </div>
      <div class="actions" id="actions">
-      <div id="idleBox"><button class="big go shine" id="bStart">Bet</button><button class="linkbtn hidden" id="bForfeit">Forfeit tournament</button></div>
+      <div id="idleBox"><div class="mbet" id="mBet"><button id="mHalf" aria-label="Half bet">½</button><button id="mMinus" aria-label="Lower bet">−</button><label class="mbv"><span>$</span><input id="mBetIn" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Bet amount"></label><button id="mPlus" aria-label="Raise bet">+</button><button id="mDbl" aria-label="Double bet">2×</button></div><button class="big go shine" id="bStart">Bet</button><button class="linkbtn hidden" id="bForfeit">Forfeit tournament</button></div>
       <div id="runBox" class="hidden">
        <div class="row2"><button class="big go" id="bGo">Cross ➜</button><button class="big cash" id="bCash">Cash out<small id="cashAmt">$0.00</small></button></div>
        <div class="row3"><button class="pw" id="bPeek"><i>👁️</i>Peek<small id="peekCost"></small></button><button class="pw hidden" id="bSlow"><i>🐢</i>Slow-mo<small id="slowCost"></small></button><button class="pw" id="bDouble"><i>⏩</i>Double<small id="dblCost"></small></button><button class="pw" id="bEgg"><i>🥚</i>Lucky egg<small id="eggCost"></small></button></div>
@@ -786,6 +836,8 @@ body.in-room #skillTip{display:none!important}
 
 <div class="curmenu" id="accMenu"></div>
 
+<div class="cs-scrim" id="csScrim"></div>
+<div class="cfgsheet" id="cfgSheet" role="dialog" aria-label="Game settings"><div class="cs-h"><b>Game settings</b><button id="csDone">Done</button></div><div class="cs-body" id="csBody"></div></div>
 <div class="modal" id="mAnn"><div class="sheet annsheet" style="width:min(440px,100%)">
  <div class="ann-ico" id="mAnnIco">📣</div><h2 id="mAnnTitle">Announcement</h2><p id="mAnnTxt"></p>
  <button class="big go" data-close>Got it</button>
@@ -1002,6 +1054,7 @@ const shade=document.createElement('canvas'),sctx=shade.getContext('2d');
 let W=600,H=400,DPR=1,LW=100,SW=130,SZ=60,INSET=0;
 function resize(){
  document.documentElement.style.setProperty('--th',$('.top').offsetHeight+'px');
+ {const a=$('#actions');if(a)document.documentElement.style.setProperty('--abh',a.offsetHeight+'px')}
  const r=$('#stageWrap').getBoundingClientRect();const desk=matchMedia('(min-width:901px)').matches;
  INSET=desk?Math.max(0,$('#panel').getBoundingClientRect().right-r.left-2):0;
  const ds=document.documentElement.style;ds.setProperty('--cx',(INSET+(r.width-INSET)/2)+'px');ds.setProperty('--vx',(INSET+12)+'px');ds.setProperty('--fx',INSET+'px');
@@ -1167,7 +1220,7 @@ function updUI(){
   el.vsBot.textContent=B.dead?'💥 crashed':B.cashed?`cashed ${fm(B.mult)}`:B.lane?fm(lanes[B.lane].mult):'ready';
  }
  renderTour();
- el.skillTip.classList.toggle('hidden',!(isSkill()&&phase!=='over'&&(!R||P.lane<2)));
+ el.skillTip.classList.toggle('hidden',!(isSkill()&&phase!=='over'&&(!R||P.lane<2))||(PHONE()&&S.stats.bets>=3));
  renderRecent();
 }
 function renderRecent(){const h=S.hist.slice(0,12);el.recent.innerHTML=h.map(x=>`<div class="chip ${x.profit>0?'w':'l'}">${x.mult>0?fm(x.mult):'0.00x'}</div>`).join('')}
@@ -1187,6 +1240,7 @@ function resetBoard(){
 function newR(o){return Object.assign({shield:false,ins:false,mag:false,spent:0,bonus:1,slowT:0,egg:null,revived:false,free:false},o)}
 function startRound(){
  if(CFG.maint){showMaint();return}
+ if(PHONE())closeCfg();
  if(MP.room){joinNext();return}
  ac();if(S.set.music)startMusic();
  if(phase==='over')resetBoard();
@@ -1217,7 +1271,7 @@ function startRound(){
  for(const L of lanes){L.passed=L.botPassed=L.crashed=L.botCrashed=false;L.peek=null;L.egg=false}
  if(R.mode==='versus'){B=mkChick();const tg={easy:[4,14],medium:[3,10],hard:[2,8],hardcore:[2,6]}[R.risk];B.target=Math.floor(rnd(tg[0],tg[1]+1));B.margin=rnd(.04,.3);B.err=rnd(.03,.09);B.think=rnd(.4,.9)}
  if(R.mode==='daily'){cars=[];genLanes();for(let k=0;k<120;k++)updCars(1/30)}
- phase='run';SFX.click();save();updUI();
+ phase='run';SFX.click();save();updUI();tapTip();
 }
 function buzz(p){try{if(S.set.sound&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
 function hopChick(c,to,out,skip){c.from=c.lane;c.to=to;c.k=0;c.hop=true;c.out=out;c.skip=skip||0}
@@ -2264,7 +2318,7 @@ $$('.sd-it[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act;closeSide
  if(a==='play'){window.scrollTo({top:0,behavior:'smooth'})}
  else if(a==='spin')openSpin();else if(a==='shop')openShop();else if(a==='crates')openShop('crates');
  else if(a==='wallet')openWallet();else if(a==='stats'){renderStats();openModal('#mStats')}
- else if(a==='music')$('#bMusic').click();else if(a==='sound')$('#bSound').click();else if(a==='rooms')openRooms();else if(a==='duel')openDuel();else if(a==='lb')openLb();else if(a==='chat')toggleChat(true)});
+ else if(a==='music')$('#bMusic').click();else if(a==='sound')$('#bSound').click();else if(a==='rooms')openRooms();else if(a==='duel')openDuel();else if(a==='lb')openLb();else if(a==='help')$('#bInfo').click();else if(a==='chat')toggleChat(true)});
 $('#bCode').addEventListener('click',closeSide);
 /* ---------- wallet ---------- */
 let wTab='dep',depCoin='BTC',wdCoin='BTC',vMode='in';
@@ -2323,7 +2377,7 @@ cv.addEventListener('pointerdown',()=>{if(phase==='run')step(false)});
 addEventListener('pointerdown',()=>{ac();if(S.set.music)startMusic()},{once:true});
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
 el.betIn.addEventListener('keydown',e=>{if(e.key==='Enter')el.betIn.blur()});
-el.info.addEventListener('click',()=>{if(matchMedia('(max-width:900px)').matches&&(phase==='idle'||phase==='over')&&!TOUR)$('#panel').scrollIntoView({behavior:'smooth',block:'start'})});
+el.info.addEventListener('click',()=>{if(PHONE()&&(phase==='idle'||phase==='over')&&!TOUR)openCfg()});
 
 /* ===================== MULTIPLAYER ===================== */
 const SB_URL='https://njgfhlnlethcyhrfhalg.supabase.co',SB_KEY='sb_publishable_pwzd3U-GDr4GlZgjW6B38Q_es4NJ8fa';
@@ -2583,9 +2637,40 @@ async function mpBoot(){
  showAuth();
 }
 
+/* ---------- phone layout ---------- */
+function PHONE(){return matchMedia('(max-width:900px)').matches}
+const csBody=$('#csBody'),cfgSheet=$('#cfgSheet');
+function placeCfg(){const cfgs=[...document.querySelectorAll('.cfg')];if(PHONE()){cfgs.forEach(c=>{if(c.parentNode!==csBody)csBody.appendChild(c)})}else{const act=$('#actions');cfgs.forEach(c=>{if(c.parentNode!==el.panel)el.panel.insertBefore(c,act)});closeCfg()}}
+function openCfg(){if(!PHONE())return;SFX.click();document.body.classList.add('cs-open');buzz(6)}
+function closeCfg(){document.body.classList.remove('cs-open');setTimeout(resize,40)}
+$('#csDone').onclick=()=>{SFX.click();closeCfg()};$('#csScrim').onclick=closeCfg;
+new MutationObserver(()=>{['locked','inroom','potroom'].forEach(k=>cfgSheet.classList.toggle(k,el.panel.classList.contains(k)));if(el.panel.classList.contains('locked'))closeCfg()}).observe(el.panel,{attributes:true,attributeFilter:['class']});
+matchMedia('(max-width:900px)').addEventListener('change',()=>{placeCfg();setTimeout(resize,60)});
+/* bet row in the bottom bar */
+const mBetIn=$('#mBetIn');
+const STEPS=[.1,.2,.5,1,2,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000,10000,25000,50000,100000,250000,500000,1e6,2.5e6,5e6,1e7,2.5e7,5e7,1e8];
+function stepBet(d){const v=betVal();let n;if(d>0)n=STEPS.find(x=>x>v+1e-9)||v*2;else n=[...STEPS].reverse().find(x=>x<v-1e-9)||.1;SFX.click();buzz(5);setBet(n);syncMBet(true)}
+function syncMBet(force){if(force||document.activeElement!==mBetIn)mBetIn.value=betVal().toFixed(2)}
+$('#mMinus').onclick=()=>stepBet(-1);$('#mPlus').onclick=()=>stepBet(1);
+$('#mHalf').onclick=()=>{SFX.click();buzz(5);setBet(Math.max(.1,betVal()/2));syncMBet(true)};$('#mDbl').onclick=()=>{SFX.click();buzz(5);setBet(betVal()*2);syncMBet(true)};
+mBetIn.addEventListener('input',()=>{el.betIn.value=mBetIn.value;S.set.bet=betVal();save();updUI()});
+mBetIn.addEventListener('blur',()=>{setBet(betVal());syncMBet(true)});mBetIn.addEventListener('keydown',e=>{if(e.key==='Enter')mBetIn.blur()});
+mBetIn.addEventListener('focus',()=>setTimeout(()=>mBetIn.select(),30));
+el.betIn.addEventListener('input',()=>syncMBet());
+setInterval(()=>syncMBet(),400);
+/* first-run tip for touch players */
+let tapTipShown=false;
+function tapTip(){if(tapTipShown||!matchMedia('(pointer:coarse)').matches||S.stats.bets>2)return;tapTipShown=true;setTimeout(()=>{if(phase==='run')toast('👆 Tip: tap the road to hop forward')},500)}
+/* keep the screen awake during a run */
+let wakeLock=null;
+async function wakeTick(){const want=typeof busyRound==='function'&&busyRound()&&!document.hidden;try{if(want&&!wakeLock&&navigator.wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null})}else if(!want&&wakeLock){const w=wakeLock;wakeLock=null;await w.release()}}catch(e){}}
+setInterval(wakeTick,1500);
+/* home screen icon drawn from the game's own chicken */
+function makeIcon(){try{const c=document.createElement('canvas');c.width=c.height=180;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,180,180);gr.addColorStop(0,'#ffb23f');gr.addColorStop(1,'#ff6f2b');g.fillStyle=gr;g.fillRect(0,0,180,180);
+ g.fillStyle='rgba(255,255,255,.18)';g.beginPath();g.arc(90,98,70,0,Math.PI*2);g.fill();drawChicken(g,90,158,128,'classic',{});const u=c.toDataURL('image/png');$('#appIcon').href=u;$('#favIcon').href=u}catch(e){}}
 /* ---------- boot ---------- */
 el.betIn.value=r2(S.set.bet||10).toFixed(2);
-resize();camX=-INSET;genLanes();for(let i=0;i<8;i++)fakeFeed();updUI();mpBoot();
+placeCfg();resize();camX=-INSET;genLanes();for(let i=0;i<8;i++)fakeFeed();updUI();syncMBet(true);makeIcon();mpBoot();setTimeout(resize,300);
 requestAnimationFrame(t=>{last=t;requestAnimationFrame(loop)});
 window.__cc={MP,joinRoom,leaveRoom,joinNext,ROOMS,skillBonus:(l)=>skillBonus(l),get S(){return S},get P(){return P},get B(){return B},get R(){return R},get T(){return TOUR},get phase(){return phase},get lanes(){return lanes},get cars(){return cars},step,cashOut,startRound,peek,slowmo,luckyEgg,doRevive,finishCrash,doSpin};
 })();
