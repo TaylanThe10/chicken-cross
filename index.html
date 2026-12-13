@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1322;--side:#0e1829;--p1:#121d31;--p2:#182640;--p3:#21324f;--bd:#1d2b44;--bd2:#2a3d5e;--tx:#e9eef8;--mu:#7f8da9;--ac:#2f7bff;--ac2:#1b5fe6;--acg:rgba(47,123,255,.35);--gr:#22c55e;--gr2:#16a34a;--gd:#ffc542;--rd:#ff4d5e;--bl:#2f7bff;--pu:#8b5cff;--f:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;--glass:#111b2e;--th:64px;--sbw:236px}
+:root{--bg:#0b1322;--side:#0e1829;--p1:#121d31;--p2:#182640;--p3:#21324f;--bd:#1d2b44;--bd2:#2a3d5e;--tx:#e9eef8;--mu:#7f8da9;--ac:#2f7bff;--ac2:#1b5fe6;--acg:rgba(47,123,255,.35);--gr:#22c55e;--gr2:#16a34a;--gd:#ffc542;--rd:#ff4d5e;--bl:#2f7bff;--pu:#8b5cff;--f:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;--glass:#111b2e;--th:64px;--barh:64px;--sbw:236px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--f);-webkit-font-smoothing:antialiased}
 body{min-height:100vh}
@@ -30,7 +30,7 @@ button:disabled{cursor:not-allowed}
 .hidden{display:none!important}
 .ci{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3b0,#ffc542 45%,#d48a00);display:inline-block;box-shadow:inset 0 0 0 1.5px #b87400;flex:none}
 /* ---------- top bar ---------- */
-.top{position:sticky;top:0;z-index:20;height:calc(var(--th) + env(safe-area-inset-top));display:flex;align-items:center;gap:12px;padding:env(safe-area-inset-top) 18px 0 12px;background:#0e1829;border-bottom:1px solid var(--bd);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.top{position:sticky;top:0;z-index:20;height:calc(var(--barh) + env(safe-area-inset-top));display:flex;align-items:center;gap:12px;padding:env(safe-area-inset-top) 18px 0 12px;background:#0e1829;border-bottom:1px solid var(--bd);box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .brand{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .brand .lg{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#ffd864,#ff8a1f);display:grid;place-items:center;box-shadow:0 4px 16px rgba(255,160,40,.35)}
 .brand .nm{font-weight:800;font-size:18px;letter-spacing:.3px}
@@ -508,7 +508,7 @@ input,select,textarea{font-size:16px}
 @media(max-width:1100px) and (min-width:901px){.gb-fair{display:none}.layout{grid-template-columns:310px minmax(0,1fr)}}
 /* phones / small tablets */
 @media(max-width:900px){
- :root{--th:56px}
+ :root{--th:56px;--barh:56px}
  .top{gap:8px;padding-left:calc(8px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
  .brand .nm{display:none}.brand .lg{width:32px;height:32px}
  .wallet{margin:0 auto}.wl-bal{min-width:0;padding:0 10px;height:38px;font-size:14px}.wl-cur{width:20px;height:20px;font-size:12px}.wl-btn{height:38px;padding:0 12px}.wl-btn span{display:none}
@@ -555,7 +555,7 @@ input,select,textarea{font-size:16px}
 @media(max-width:400px){#bSpin{display:none}}
 /* landscape phones */
 @media(max-width:900px) and (orientation:landscape) and (max-height:520px){
- :root{--th:50px}
+ :root{--th:50px;--barh:50px}
  .main{padding-bottom:16px;padding-right:calc(254px + env(safe-area-inset-right))}
  .stagewrap{height:calc(100dvh - 120px);min-height:200px}
  .actions{left:auto;width:240px;right:calc(6px + env(safe-area-inset-right));bottom:8px;border-radius:14px;border:1px solid var(--bd2);padding:12px 10px}
@@ -579,7 +579,7 @@ body.in-room #skillTip{display:none!important}
 .cfgsheet,.cs-scrim{display:none}
 @media(max-width:900px){
  .gamebar{display:none}
- .stagewrap{height:calc(100dvh - var(--th) - var(--abh,180px) - 22px - env(safe-area-inset-top));max-height:none;min-height:300px}
+ .stagewrap{height:calc(100dvh - var(--th) - var(--abh,180px) - 22px);max-height:none;min-height:300px}
  .main{padding-bottom:calc(var(--abh,180px) + 16px)}
  .panel{border:0;background:none;padding:0;box-shadow:none;min-height:0}
  .mbet{display:grid;grid-template-columns:44px 44px 1fr 44px 44px;gap:6px;margin-bottom:10px}
@@ -1060,7 +1060,8 @@ function resize(){
  const ds=document.documentElement.style;ds.setProperty('--cx',(INSET+(r.width-INSET)/2)+'px');ds.setProperty('--vx',(INSET+12)+'px');ds.setProperty('--fx',INSET+'px');
  W=Math.max(200,r.width);H=Math.max(200,r.height);DPR=Math.min(2,window.devicePixelRatio||1);
  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);shade.width=cv.width;shade.height=cv.height;
- LW=clamp(Math.min(H*.235,W<700?W*.26:1e9),70,150);SW=LW*1.35;SZ=LW*.62;initWeather();
+ PORT=!desk&&H>W*1.15;
+ LW=PORT?clamp(Math.min(W*.33,H*.2),70,150):clamp(Math.min(H*.235,W<700?W*.26:1e9),70,150);SW=LW*1.35;SZ=LW*.62;initWeather();
 }
 addEventListener('resize',resize);
 
@@ -1078,7 +1079,8 @@ function cfg(){if(R)return R;if(typeof MP!=='undefined'&&MP.room){const rc=roomC
 const mode=()=>cfg().mode;
 const isSkill=()=>mode()!=='classic';
 const isVs=()=>mode()==='versus';
-const rowP=()=>isVs()?H*.4:H*.58;
+let PORT=false;
+const rowP=()=>isVs()?H*.4:(PORT?H*.7:H*.58);
 const rowB=()=>H*.78;
 const laneX=i=>i<=0?SW*.5:SW+(i-.5)*LW;
 
