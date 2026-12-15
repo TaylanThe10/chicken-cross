@@ -19,7 +19,7 @@
 <meta name="format-detection" content="telephone=no">
 <title>Chicken Cross</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Rubik:wght@700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1322;--side:#0e1829;--p1:#121d31;--p2:#182640;--p3:#21324f;--bd:#1d2b44;--bd2:#2a3d5e;--tx:#e9eef8;--mu:#7f8da9;--ac:#2f7bff;--ac2:#1b5fe6;--acg:rgba(47,123,255,.35);--gr:#22c55e;--gr2:#16a34a;--gd:#ffc542;--rd:#ff4d5e;--bl:#2f7bff;--pu:#8b5cff;--f:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;--glass:#111b2e;--th:64px;--barh:64px;--sbw:236px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -790,10 +790,52 @@ body{background:radial-gradient(1200px 600px at 15% -10%,rgba(47,123,255,.10),tr
  .row3 .pw{font-size:0;gap:5px}.row3 .pw i{font-size:15px}.row3 .pw small{font-size:11.5px}
  .wallet{flex:0 1 340px;margin-right:auto}
 }
+
+/* ===================== v16 UI REDESIGN ===================== */
+:root{--fd:'Rubik','Inter',system-ui,sans-serif}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.sd-it i{display:grid;place-items:center;width:22px;height:22px;font-style:normal;color:#8ea3c4;transition:color .15s}
+.sd-it.on i,.sd-it:hover i{color:#5a9bff}
+.sd-it i .ic{width:19px;height:19px}
+.modes button i,.maps button i,.wtabs button i,.btile i,.pw i{display:grid;place-items:center;font-style:normal}
+.modes button i .ic{width:20px;height:20px}.modes button i{color:#8ea3c4}.modes button.on i{color:#5a9bff}
+.maps button i .ic{width:17px;height:17px}
+.maps button[data-v=day] i{color:#ffc542}.maps button[data-v=night] i{color:#b8a6ff}.maps button[data-v=storm] i{color:#7fd3ff}
+.btile i .ic{width:22px;height:22px}#swShield i{color:#7fd3ff}#swIns i{color:#b48bff}#swMag i{color:#ff6b7a}
+.tg-ic .ic{width:18px;height:18px;color:#ff6b7a}
+.pw i .ic{width:18px;height:18px}#bPeek i{color:#7fd3ff}#bSlow i{color:#7fffc0}#bDouble i{color:#ffc542}#bEgg i{color:#ffe9b0}
+.wtabs button i .ic{width:22px;height:22px}
+.brand b,.brand span,.brand{font-family:var(--fd);letter-spacing:-.01em}
+.sheet h2,.shd h2{font-family:var(--fd);font-weight:800;letter-spacing:-.01em}
+.wh-l b,.pf-id b,.lu-n,.combo,.in-logo h1,.bw-t,.pop-m,#popup b{font-family:var(--fd)}
+/* the multiplier is the hero */
+.hud{padding:9px 22px 11px;min-width:176px;border-radius:16px;border:1px solid rgba(110,150,255,.4);background:linear-gradient(180deg,rgba(18,30,54,.9),rgba(9,15,28,.9));transition:box-shadow .3s,border-color .3s}
+.hud-l{font-size:10px;letter-spacing:.18em;font-weight:800;color:#8ea3c4}
+.hud .m{font-family:var(--fd);font-size:42px;font-weight:900;line-height:1.02;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:6px}
+#hudN{background:linear-gradient(180deg,#fff 20%,#9fc2ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 12px rgba(47,123,255,.45))}
+.hud.t2{border-color:rgba(34,197,94,.55);box-shadow:0 14px 34px -12px rgba(0,0,0,.8),0 0 34px -10px rgba(34,197,94,.8)}
+.hud.t2 #hudN{background-image:linear-gradient(180deg,#eafff1 15%,#4ae58c);filter:drop-shadow(0 2px 12px rgba(34,197,94,.55))}
+.hud.t3{border-color:rgba(255,178,36,.6);box-shadow:0 14px 34px -12px rgba(0,0,0,.8),0 0 40px -8px rgba(255,178,36,.85)}
+.hud.t3 #hudN{background-image:linear-gradient(180deg,#fff6d6 15%,#ffb224);filter:drop-shadow(0 2px 14px rgba(255,178,36,.6))}
+.hud.t4{border-color:rgba(255,77,138,.7);box-shadow:0 14px 34px -12px rgba(0,0,0,.8),0 0 50px -6px rgba(255,77,138,.9);animation:hudHot 1.2s ease-in-out infinite}
+.hud.t4 #hudN{background-image:linear-gradient(180deg,#ffe3f1 10%,#ff4d8a 60%,#a66bff);filter:drop-shadow(0 2px 16px rgba(255,77,138,.7))}
+@keyframes hudHot{50%{box-shadow:0 14px 34px -12px rgba(0,0,0,.8),0 0 70px -4px rgba(255,77,138,1)}}
+#hudTags{display:flex;gap:4px}#hudTags .slowtag{font-family:Inter,system-ui;font-size:13px!important;font-weight:800;padding:2px 6px;border-radius:7px;background:rgba(255,197,66,.14);-webkit-text-fill-color:currentColor}
+.hud .v{font-size:15px;font-weight:800;margin-top:1px}
+.hud.pop .m{animation:hudPop .32s cubic-bezier(.34,1.56,.64,1)}
+@keyframes hudPop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+/* achievements never cover the multiplier */
+@media(min-width:901px){.achT{top:76px;bottom:auto;left:auto;right:20px;transform:translateX(130%)}.achT.show{transform:translateX(0)}}
+@media(max-width:900px){.achT{top:auto;bottom:calc(var(--abh,200px) + 14px + env(safe-area-inset-bottom))}
+ .hud{padding:6px 16px 8px;min-width:132px;border-radius:14px}.hud .m{font-size:32px}.hud .v{font-size:13.5px}.hud-l{font-size:9px}}
+/* buttons get real tactility */
+.big:not(:disabled):active,.sd-it:active,.pw:active,.btile:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.hud.t4{animation:none}.hud.pop .m{animation:none}}
 </style>
 
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-swords" viewBox="0 0 24 24"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 6.5 18 3h3v3l-3.5 8.5"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5L3 7z"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 17h5"/><circle cx="12" cy="3.5" r="1"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h3v3H8z"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol><symbol id="i-checks" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></symbol><symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l5 5M13.4 13.4l5 5M18.4 5.6l-5 5M10.6 13.4l-5 5"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 7.5h13l1 13h-15l1-13z"/><path d="M9 7.5a3 3 0 0 1 6 0"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8M7.5 5.5l9 5"/></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.5 1.5 0 0 0 0 3V17H3v-3.5a1.5 1.5 0 0 0 0-3V7z"/><path d="M14 7v10" stroke-dasharray="1.6 2.2"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7V6a2 2 0 0 1 2-2h11v3"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M21 11h-4a2 2 0 0 0 0 4h4"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.2c-.7.3-1 .9-1 1.6"/><circle cx="12" cy="16.8" r=".9" fill="currentColor"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol><symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/></symbol><symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18.5 6a8.5 8.5 0 0 1 0 12"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.7 7.5 9 4.3-1.3 7.5-4.4 7.5-9V6L12 3z"/></symbol><symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0H3z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-magnet" viewBox="0 0 24 24"><path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M10 4v7a2 2 0 0 0 4 0V4M6 8h4M14 8h4"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></symbol><symbol id="i-ff" viewBox="0 0 24 24"><path d="M3 6l8 6-8 6V6zM13 6l8 6-8 6V6z"/></symbol><symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3c-3.6 0-7 6-7 11a7 7 0 0 0 14 0c0-5-3.4-11-7-11z"/><path d="M9.5 14.5l1.5-1.5 1.5 1.5 1.5-1.5 1.5 1.5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol><symbol id="i-storm" viewBox="0 0 24 24"><path d="M17 17.5a4.5 4.5 0 0 0-1.2-8.8 6 6 0 0 0-11.6 1.8A3.8 3.8 0 0 0 5 17.5"/><path d="M13 12l-3 5h4l-3 5"/></symbol><symbol id="i-skull" viewBox="0 0 24 24"><path d="M12 3a7.5 7.5 0 0 0-4.5 13.5V20h9v-3.5A7.5 7.5 0 0 0 12 3z"/><circle cx="9.3" cy="11" r="1.6" fill="currentColor"/><circle cx="14.7" cy="11" r="1.6" fill="currentColor"/><path d="M10.5 20v-2M13.5 20v-2"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6.5 11l5.5 5.5 5.5-5.5M5 20h14"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V8M6.5 13 12 7.5l5.5 5.5M5 4h14"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="11" width="15" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.5-1.6L14 21l-2-1.6L10 21l-2.5-1.6L5 21V3z"/><path d="M9 8h6M9 12h6"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol><symbol id="i-chicken" viewBox="0 0 24 24"><path d="M6.5 20.5h9"/><path d="M8 20.5c-2.3-1.8-3.3-4.8-2.5-7.8.9-3.2 3.8-4.7 6.2-4.6.6-2.5 2.7-4.1 5-3.6-.6.8-.8 1.8-.6 2.7 2.3 2 2.8 6 .9 9.4-1 1.9-2.6 3.4-4.5 3.9"/><circle cx="15.3" cy="9.8" r=".95" fill="currentColor"/><path d="M19.6 9.6l2.2.6-2.2.9"/><path d="M14.5 4.6c-.4-1.2.3-2.3 1.4-2.5"/></symbol></defs></svg>
 <header class="top">
  <button class="tbtn icon" id="bMenu" title="Menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <div class="brand"><div class="lg"><svg width="22" height="22" viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="7" ry="6.5" fill="#fff"/><circle cx="12" cy="8" r="4.5" fill="#fff"/><circle cx="10.5" cy="3.6" r="1.6" fill="#ff3b4a"/><circle cx="13" cy="3.2" r="1.6" fill="#ff3b4a"/><path d="M12 9l2 1.4-2 1.2z" fill="#ff8a1f"/><circle cx="11" cy="7.6" r=".9" fill="#222"/></svg></div><div class="nm">Chicken<span>Cross</span></div></div>
@@ -812,29 +854,29 @@ body{background:radial-gradient(1200px 600px at 15% -10%,rgba(47,123,255,.10),tr
   <div class="sd-sec"><div class="sd-h">Originals</div>
    <button class="sd-it on" data-act="play"><i>🐔</i><span>Chicken Cross</span></button></div>
   <div class="sd-sec"><div class="sd-h">Multiplayer</div>
-   <button class="sd-it" data-act="rooms"><i>🏁</i><span>Race Rooms</span><em class="sd-tg on" id="sdRoomsN">0</em></button>
-   <button class="sd-it" data-act="duel"><i>🤺</i><span>Duel a Friend</span></button>
-   <button class="sd-it" data-act="lb"><i>🏆</i><span>Leaderboards</span></button>
-   <button class="sd-it" data-act="chat"><i>💬</i><span>Chat</span></button></div>
+   <button class="sd-it" data-act="rooms"><i><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></i><span>Race Rooms</span><em class="sd-tg on" id="sdRoomsN">0</em></button>
+   <button class="sd-it" data-act="duel"><i><svg class="ic" aria-hidden="true"><use href="#i-swords"/></svg></i><span>Duel a Friend</span></button>
+   <button class="sd-it" data-act="lb"><i><svg class="ic" aria-hidden="true"><use href="#i-crown"/></svg></i><span>Leaderboards</span></button>
+   <button class="sd-it" data-act="chat"><i><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></i><span>Chat</span></button></div>
   <div class="sd-sec"><div class="sd-h">Game modes</div>
-   <button class="sd-it" data-mode="skill"><i>🎯</i><span>Skill</span></button>
-   <button class="sd-it" data-mode="versus"><i>⚔️</i><span>Versus Bot</span></button>
-   <button class="sd-it" data-mode="tour"><i>🏆</i><span>Tournament</span></button>
-   <button class="sd-it" data-mode="daily"><i>📅</i><span>Daily Challenge</span></button>
-   <button class="sd-it" data-mode="classic"><i>🎲</i><span>Luck</span></button></div>
+   <button class="sd-it" data-mode="skill"><i><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></i><span>Skill</span></button>
+   <button class="sd-it" data-mode="versus"><i><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></i><span>Versus Bot</span></button>
+   <button class="sd-it" data-mode="tour"><i><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg></i><span>Tournament</span></button>
+   <button class="sd-it" data-mode="daily"><i><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></i><span>Daily Challenge</span></button>
+   <button class="sd-it" data-mode="classic"><i><svg class="ic" aria-hidden="true"><use href="#i-dice"/></svg></i><span>Luck</span></button></div>
   <div class="sd-sec"><div class="sd-h">Rewards</div>
-   <button class="sd-it" data-act="missions"><i>🎯</i><span>Daily Missions</span><em class="sd-badge hidden" id="sdMiss">0</em></button>
-   <button class="sd-it" data-act="spin"><i>🎡</i><span>Daily Spin</span><em class="sd-badge hidden" id="sdSpin">FREE</em></button>
-   <button class="sd-it" data-act="shop"><i>🛍️</i><span>Shop</span></button>
-   <button class="sd-it" data-act="crates"><i>📦</i><span>Mystery Crates</span></button>
-   <button class="sd-it" id="bCode"><i>🎁</i><span>Redeem Code</span></button></div>
+   <button class="sd-it" data-act="missions"><i><svg class="ic" aria-hidden="true"><use href="#i-checks"/></svg></i><span>Daily Missions</span><em class="sd-badge hidden" id="sdMiss">0</em></button>
+   <button class="sd-it" data-act="spin"><i><svg class="ic" aria-hidden="true"><use href="#i-wheel"/></svg></i><span>Daily Spin</span><em class="sd-badge hidden" id="sdSpin">FREE</em></button>
+   <button class="sd-it" data-act="shop"><i><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg></i><span>Shop</span></button>
+   <button class="sd-it" data-act="crates"><i><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg></i><span>Mystery Crates</span></button>
+   <button class="sd-it" id="bCode"><i><svg class="ic" aria-hidden="true"><use href="#i-ticket"/></svg></i><span>Redeem Code</span></button></div>
   <div class="sd-sec"><div class="sd-h">Account</div>
-   <button class="sd-it" data-act="wallet"><i>💳</i><span>Wallet</span></button>
-   <button class="sd-it" data-act="stats"><i>📊</i><span>Statistics</span></button>
-   <button class="sd-it" data-act="help"><i>❔</i><span>How to play</span></button>
-   <button class="sd-it" data-act="music"><i>🎵</i><span>Music</span><em class="sd-tg" id="sdMusicTg">ON</em></button>
-   <button class="sd-it" data-act="track"><i>🎶</i><span>Music track</span><em class="sd-tg" id="sdTrack">Lounge</em></button>
-   <button class="sd-it" data-act="sound"><i>🔊</i><span>Sound</span><em class="sd-tg" id="sdSoundTg">ON</em></button></div>
+   <button class="sd-it" data-act="wallet"><i><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg></i><span>Wallet</span></button>
+   <button class="sd-it" data-act="stats"><i><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></i><span>Statistics</span></button>
+   <button class="sd-it" data-act="help"><i><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg></i><span>How to play</span></button>
+   <button class="sd-it" data-act="music"><i><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></i><span>Music</span><em class="sd-tg" id="sdMusicTg">ON</em></button>
+   <button class="sd-it" data-act="track"><i><svg class="ic" aria-hidden="true"><use href="#i-disc"/></svg></i><span>Music track</span><em class="sd-tg" id="sdTrack">Lounge</em></button>
+   <button class="sd-it" data-act="sound"><i><svg class="ic" aria-hidden="true"><use href="#i-volume"/></svg></i><span>Sound</span><em class="sd-tg" id="sdSoundTg">ON</em></button></div>
   <div class="sd-foot">Made by Taylan Gurcan<br>Fake money only</div>
  </aside>
  <div class="sd-scrim" id="sdScrim"></div>
@@ -845,7 +887,7 @@ body{background:radial-gradient(1200px 600px at 15% -10%,rgba(47,123,255,.10),tr
     <aside class="panel" id="panel">
      <div class="cfg">
       <div class="lbl"><span>Game mode</span></div>
-      <div class="modes" id="modeSeg"><button data-v="skill"><i>🎯</i><b>Skill</b></button><button data-v="versus"><i>⚔️</i><b>Versus</b></button><button data-v="tour"><i>🏆</i><b>Tourney</b></button><button data-v="daily"><i>📅</i><b>Daily</b></button><button data-v="classic"><i>🎲</i><b>Luck</b></button></div>
+      <div class="modes" id="modeSeg"><button data-v="skill"><i><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></i><b>Skill</b></button><button data-v="versus"><i><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></i><b>Versus</b></button><button data-v="tour"><i><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg></i><b>Tourney</b></button><button data-v="daily"><i><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></i><b>Daily</b></button><button data-v="classic"><i><svg class="ic" aria-hidden="true"><use href="#i-dice"/></svg></i><b>Luck</b></button></div>
       <div class="modehint" id="modeHint"></div>
      </div>
      <div class="cfg dailybox hidden" id="dailyBox"></div>
@@ -861,22 +903,22 @@ body{background:radial-gradient(1200px 600px at 15% -10%,rgba(47,123,255,.10),tr
      </div>
      <div class="cfg" id="cfgMap">
       <div class="lbl"><span>Map</span><span id="mapTxt"></span></div>
-      <div class="maps" id="mapSeg"><button data-v="day"><i>☀️</i>Day</button><button data-v="night"><i>🌙</i>Night</button><button data-v="storm"><i>⛈️</i>Storm</button></div>
-      <button class="togrow" id="swBoss"><span class="tg-ic">👹</span><span class="tg-tx"><b>Boss lanes</b><small>Every 10th lane: a monster + huge multiplier</small></span><span class="sw"></span></button>
+      <div class="maps" id="mapSeg"><button data-v="day"><i><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></i>Day</button><button data-v="night"><i><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></i>Night</button><button data-v="storm"><i><svg class="ic" aria-hidden="true"><use href="#i-storm"/></svg></i>Storm</button></div>
+      <button class="togrow" id="swBoss"><span class="tg-ic"><svg class="ic" aria-hidden="true"><use href="#i-skull"/></svg></span><span class="tg-tx"><b>Boss lanes</b><small>Every 10th lane: a monster + huge multiplier</small></span><span class="sw"></span></button>
      </div>
      <div class="cfg" id="cfgBoost">
       <div class="lbl"><span>Boosters</span><span>paid with cash</span></div>
       <div class="boosts">
-       <button class="btile" id="swShield"><i>🛡️</i><b>Shield</b><small id="shCost"></small><em>Survive 1 hit</em></button>
-       <button class="btile" id="swIns"><i>☂️</i><b>Insurance</b><small id="insCost"></small><em>50% back</em></button>
-       <button class="btile" id="swMag"><i>🧲</i><b>Magnet</b><small id="magCost"></small><em>2× coins</em></button>
+       <button class="btile" id="swShield"><i><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i><b>Shield</b><small id="shCost"></small><em>Survive 1 hit</em></button>
+       <button class="btile" id="swIns"><i><svg class="ic" aria-hidden="true"><use href="#i-umbrella"/></svg></i><b>Insurance</b><small id="insCost"></small><em>50% back</em></button>
+       <button class="btile" id="swMag"><i><svg class="ic" aria-hidden="true"><use href="#i-magnet"/></svg></i><b>Magnet</b><small id="magCost"></small><em>2× coins</em></button>
       </div>
      </div>
      <div class="actions" id="actions">
       <div id="idleBox"><div class="mbet" id="mBet"><button id="mHalf" aria-label="Half bet">½</button><button id="mMinus" aria-label="Lower bet">−</button><label class="mbv"><span>$</span><input id="mBetIn" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Bet amount"></label><button id="mPlus" aria-label="Raise bet">+</button><button id="mDbl" aria-label="Double bet">2×</button></div><button class="big go shine" id="bStart">Bet</button><button class="linkbtn hidden" id="bForfeit">Forfeit tournament</button></div>
       <div id="runBox" class="hidden">
        <div class="row2"><button class="big go" id="bGo">Cross ➜</button><button class="big cash" id="bCash">Cash out<small id="cashAmt">$0.00</small></button></div>
-       <div class="row3"><button class="pw" id="bPeek"><i>👁️</i>Peek<small id="peekCost"></small></button><button class="pw hidden" id="bSlow"><i>🐢</i>Slow-mo<small id="slowCost"></small></button><button class="pw" id="bDouble"><i>⏩</i>Double<small id="dblCost"></small></button><button class="pw" id="bEgg"><i>🥚</i>Lucky egg<small id="eggCost"></small></button></div>
+       <div class="row3"><button class="pw" id="bPeek"><i><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></i>Peek<small id="peekCost"></small></button><button class="pw hidden" id="bSlow"><i><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg></i>Slow-mo<small id="slowCost"></small></button><button class="pw" id="bDouble"><i><svg class="ic" aria-hidden="true"><use href="#i-ff"/></svg></i>Double<small id="dblCost"></small></button><button class="pw" id="bEgg"><i><svg class="ic" aria-hidden="true"><use href="#i-egg"/></svg></i>Lucky egg<small id="eggCost"></small></button></div>
       </div>
       <div class="info" id="info"></div>
      </div>
@@ -886,7 +928,7 @@ body{background:radial-gradient(1200px 600px at 15% -10%,rgba(47,123,255,.10),tr
       <canvas id="cv"></canvas>
       <div class="vign"></div>
       <div class="recent" id="recent"></div>
-      <div class="hud hidden" id="hud"><div class="hud-l">MULTIPLIER</div><div class="m" id="hudM">1.00x</div><div class="v" id="hudV">$0.00</div></div>
+      <div class="hud hidden" id="hud"><div class="hud-l">MULTIPLIER</div><div class="m" id="hudM"><span id="hudN">1.00x</span><span id="hudTags"></span></div><div class="v" id="hudV">$0.00</div></div>
       <div class="vs hidden" id="vs"><div class="you"><span class="tag">YOU</span><span id="vsYou">—</span></div><div class="bot"><span class="tag">BOT</span><span id="vsBot">—</span></div></div>
       <div class="combo" id="combo"></div>
       <div class="skilltip hidden" id="skillTip">Watch the ▼ warnings · quick-hop streaks & close calls boost your multiplier</div>
@@ -946,7 +988,7 @@ body{background:radial-gradient(1200px 600px at 15% -10%,rgba(47,123,255,.10),tr
  <div class="w-hero"><div class="wh-l"><small>Total value</small><b id="whTot">$0.00</b><span class="wh-usd" id="whUsd"></span><span class="wh-chg" id="whChg"></span></div><canvas id="whCv"></canvas></div>
  <div class="w-split"><div class="ws-c"><i>💵</i><div><small>Balance</small><b id="wCash">$0.00</b></div></div><div class="ws-c"><i>🔒</i><div><small>Vault</small><b id="wVault">$0.00</b></div></div><div class="ws-c"><i><span class="ci"></span></i><div><small>Coins</small><b id="wCoins" style="color:var(--gd)">0</b></div></div></div>
  <div class="w-bar"><i id="wBarV"></i></div><div class="w-bart" id="wBarT"></div>
- <div class="wtabs" id="wTabs"><button data-t="dep" class="on"><i>⬇️</i>Deposit</button><button data-t="wd"><i>⬆️</i>Withdraw</button><button data-t="vault"><i>🔒</i>Vault</button><button data-t="hist"><i>🧾</i>History</button></div>
+ <div class="wtabs" id="wTabs"><button data-t="dep" class="on"><i><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></i>Deposit</button><button data-t="wd"><i><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></i>Withdraw</button><button data-t="vault"><i><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></i>Vault</button><button data-t="hist"><i><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg></i>History</button></div>
  <div class="wpane" id="wp-dep">
   <div class="lbl"><span>Currency</span><span id="depNet"></span></div>
   <div class="coins" id="depCoins"></div>
@@ -1429,7 +1471,7 @@ function updUI(){
   if(phase==='raceWait')el.info.innerHTML='<span>Waiting for the other racers…</span><b>🏁</b>';
  }
  el.hud.classList.toggle('hidden',!R||phase==='idle');
- if(R){const m=P.done?P.mult:curMult();el.hudM.innerHTML=fm(P.dead?0:m)+(R.bonus>1?`<span class="slowtag" style="font-size:16px;color:var(--gd)">⚡×${R.bonus.toFixed(2)}</span>`:'')+(R.slowT>0?'<span class="slowtag" style="font-size:16px">🐢</span>':'');el.hudV.textContent=P.dead?'CRASHED':money(r2(R.bet*(P.lane<1?1:m)))}
+ if(R){const m=P.done?P.mult:curMult();hudTo(P.dead?0:m);const tg=(R.bonus>1?`<span class="slowtag" style="color:var(--gd)">⚡×${R.bonus.toFixed(2)}</span>`:'')+(R.slowT>0?'<span class="slowtag" style="color:#7fffc0">SLOW</span>':'');if($('#hudTags').innerHTML!==tg)$('#hudTags').innerHTML=tg;el.hudV.textContent=P.dead?'CRASHED':money(r2(R.bet*(P.lane<1?1:m)));const tier=P.dead?0:m>=10?4:m>=5?3:m>=2?2:1;el.hud.classList.toggle('t2',tier===2);el.hud.classList.toggle('t3',tier===3);el.hud.classList.toggle('t4',tier===4)}
  el.vs.classList.toggle('hidden',!(R&&R.mode==='versus'));
  el.hud.classList.toggle('vsOn',!!(R&&R.mode==='versus')&&W<600);
  el.hud.classList.toggle('tourOn',!!(TOUR||LASTTOUR));
@@ -1442,6 +1484,8 @@ function updUI(){
  renderRecent();
 }
 function renderRecent(){const h=S.hist.slice(0,12);el.recent.innerHTML=h.map(x=>`<div class="chip ${x.profit>0?'w':'l'}">${x.mult>0?fm(x.mult):'0.00x'}</div>`).join('')}
+let hudShown=1,hudTarget=1,hudAnim=0;
+function hudTo(v){if(Math.abs(v-hudTarget)<1e-9)return;hudTarget=v;if(v===0||matchMedia('(prefers-reduced-motion: reduce)').matches||v<hudShown){hudShown=v;$('#hudN').textContent=fm(v);return}const from=hudShown,t0=performance.now();cancelAnimationFrame(hudAnim);const st=now=>{const k=Math.min(1,(now-t0)/380),e=1-Math.pow(1-k,3);hudShown=from+(v-from)*e;$('#hudN').textContent=fm(hudShown);if(k<1)hudAnim=requestAnimationFrame(st)};hudAnim=requestAnimationFrame(st)}
 function hudPop(){el.hud.classList.remove('pop');void el.hud.offsetWidth;el.hud.classList.add('pop')}
 function renderTour(){
  const T=TOUR||LASTTOUR;el.tboard.classList.toggle('hidden',!T||S.set.mode!=='tour'&&!TOUR);
@@ -1745,7 +1789,7 @@ function skillBonus(lane){
  const x=laneX(lane);let msg=null;
  if(near>2&&near<SZ*.42){buzz([12,40,12]);R.bonus*=1.05;R.close=(R.close||0)+1;msg=['CLOSE CALL! +5%','#ff9a3a'];SFX.close();juiceSlow(.3,.3);punch();if(typeof onProg==='function')onProg('close',1)}
  if(R.quick){R.streak=(R.streak||0)+1}else R.streak=1;
- if(R.streak>=3){comboPop(`COMBO ×${R.streak}`,R.streak>=6?'#ff4d8a':R.streak>=4?'#ff9a3a':'#ffd23f');SFX.combo(Math.min(8,R.streak));if(typeof onProg==='function')onProg('streak',R.streak);R.bonus*=1.02;floatText(x,row-SZ*1.75,`🔥 STREAK ×${R.streak} +2%`,'#ffd23f')}
+ if(R.streak>=3){comboPop(`COMBO ×${R.streak}`,R.streak>=6?'#ff4d8a':R.streak>=4?'#ff9a3a':'#ffd23f');SFX.combo(Math.min(8,R.streak));if(typeof onProg==='function')onProg('streak',R.streak);R.bonus*=1.02;}
  if(msg)floatText(x,row-SZ*(R.streak>=3?2.15:1.75),msg[0],msg[1]);
  R.quick=false;R.lastLand=time;
 }
@@ -2852,7 +2896,7 @@ function showAnnModal(ico,title,txt){$('#mAnnIco').textContent=ico;$('#mAnnTitle
 $('#annX').onclick=()=>{try{localStorage.setItem('cc_ann_x',String((CFG.ann||{}).id))}catch(e){}$('#annBar').className='annbar hidden'};
 async function loadCfg(){if(!sb)return;try{const {data,error}=await sb.from('cc_public').select('settings').eq('id',1).maybeSingle();if(!error&&data)applyCfg(data.settings)}catch(e){}}
 async function mpBoot(){
- if(innerWidth>=1300)document.body.classList.add('chat-on');
+ if(innerWidth>=1700)document.body.classList.add('chat-on');
  updAccount();updOnline();
  if(!sb){$('#chatList').innerHTML='<div class="ch-empty">Offline — chat needs internet</div>';return}
  joinGlobal();loadBets();loadChat();loadCfg();
@@ -3096,7 +3140,7 @@ function onRoundEnd(won,mult,profit,mode){const p=prog();p.rounds++;missBump('ro
 function checkAch(){const p=prog();for(const [id,n,d,ic,f] of ACH){if(S.ach[id])continue;let ok=false;try{ok=f(p,S)}catch(e){}if(ok){S.ach[id]=Date.now();save();SFX.achieve();achToast(ic,'Badge unlocked: '+n,d)}}}
 let achQ=[],achBusy=false;
 function achToast(ic,t,d){achQ.push([ic,t,d]);if(!achBusy)achNext()}
-function achNext(){const it=achQ.shift();if(!it){achBusy=false;return}achBusy=true;const e=$('#achT');e.innerHTML=`<i>${it[0]}</i><div><b>${esc(it[1])}</b><small>${esc(it[2])}</small></div>`;e.classList.remove('show');void e.offsetWidth;e.classList.add('show');setTimeout(()=>{e.classList.remove('show');setTimeout(achNext,350)},2600)}
+function achNext(){if(typeof busyRound==='function'&&busyRound()){setTimeout(achNext,700);return}const it=achQ.shift();if(!it){achBusy=false;return}achBusy=true;const e=$('#achT');e.innerHTML=`<i>${it[0]}</i><div><b>${esc(it[1])}</b><small>${esc(it[2])}</small></div>`;e.classList.remove('show');void e.offsetWidth;e.classList.add('show');setTimeout(()=>{e.classList.remove('show');setTimeout(achNext,350)},2600)}
 function levelUp(l,reward){const e=$('#lvlUp');$('#luN').textContent=l;$('#luT').textContent=lvTitle(l);$('#luR').textContent=`+${reward} coins`;const [tn,tc]=lvTier(l);e.style.setProperty('--tc',tc);e.classList.add('show');SFX.level();confetti(140);buzz([20,40,20,40,60]);clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3600)}
 $('#lvlUp').onclick=()=>$('#lvlUp').classList.remove('show');
 /* avatars */
@@ -3325,7 +3369,7 @@ function makeIcon(){try{const c=document.createElement('canvas');c.width=c.heigh
  g.fillStyle='rgba(255,255,255,.18)';g.beginPath();g.arc(90,98,70,0,Math.PI*2);g.fill();drawChicken(g,90,158,128,'classic',{});const u=c.toDataURL('image/png');$('#appIcon').href=u;$('#favIcon').href=u}catch(e){}}
 /* ---------- boot ---------- */
 el.betIn.value=r2(S.set.bet||10).toFixed(2);
-prog();missToday();missBadge();updLvl();showIntro();$('#sdTrack').textContent=TRACKS[trackKey()].n;setTimeout(checkAch,1500);placeCfg();resize();camX=-INSET;genLanes();for(let i=0;i<8;i++)fakeFeed();updUI();syncMBet(true);makeIcon();mpBoot();setTimeout(resize,300);
+prog();missToday();missBadge();updLvl();showIntro();$('#sdTrack').textContent=TRACKS[trackKey()].n;setTimeout(checkAch,1500);{const o=[...document.querySelectorAll('.sd-it')].find(b=>/Chicken Cross/.test(b.textContent));if(o){const i=o.querySelector('i');if(i)i.innerHTML=`<img alt="" src="${avatarURL('classic',null,48)}" style="width:22px;height:22px;border-radius:7px">`}}placeCfg();resize();camX=-INSET;genLanes();for(let i=0;i<8;i++)fakeFeed();updUI();syncMBet(true);makeIcon();mpBoot();setTimeout(resize,300);
 requestAnimationFrame(t=>{last=t;requestAnimationFrame(loop)});
 window.__cc={get camX(){return camX},get W(){return W},get H(){return H},get LW(){return LW},get time(){return time},get JUICE(){return JUICE},MP,joinRoom,leaveRoom,joinNext,ROOMS,skillBonus:(l)=>skillBonus(l),get S(){return S},get P(){return P},get B(){return B},get R(){return R},get T(){return TOUR},get phase(){return phase},get lanes(){return lanes},get cars(){return cars},step,cashOut,startRound,peek,slowmo,luckyEgg,doRevive,finishCrash,doSpin};
 })();
