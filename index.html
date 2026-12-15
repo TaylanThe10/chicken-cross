@@ -747,6 +747,49 @@ body{background:radial-gradient(1200px 600px at 15% -10%,rgba(47,123,255,.10),tr
 .how-card.in{animation:inFade .35s ease-out}
 .how-ic{font-size:56px;line-height:1}.how-card h2{margin:12px 0 8px;font-size:22px}.how-card p{color:#b5c4dc;line-height:1.5;margin:0 0 18px}
 .how-dots{display:flex;justify-content:center;gap:6px;margin-bottom:18px}.how-dots i{width:8px;height:8px;border-radius:4px;background:#2a3d5e;transition:width .25s}.how-dots i.on{width:22px;background:#2f7bff}
+
+/* ===================== v14 PHONE LAYOUT PASS ===================== */
+.achT{opacity:0;visibility:hidden;transform:translate(-50%,-220%);transition:transform .4s cubic-bezier(.2,1.2,.4,1),opacity .25s,visibility 0s .4s}
+.achT.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:transform .4s cubic-bezier(.2,1.2,.4,1),opacity .2s,visibility 0s}
+@media(max-width:900px){
+ /* top bar: menu · profile · balance · coins · chat, all 40px */
+ .top{gap:7px;padding-left:10px;padding-right:10px}
+ .top .brand{display:none}
+ .top .avatar{display:grid;width:40px;height:40px;flex:none;border-width:2px}
+ #bMenu,#bChat{width:40px;height:40px;flex:none;padding:0;display:grid;place-items:center}
+ .wallet{flex:1;min-width:0;margin:0;height:40px;border-radius:12px}
+ .wl-bal{height:40px;min-width:0;flex:1;padding:0 10px;font-size:15px}
+ #bWalletAdd{height:40px;width:42px;padding:0;justify-content:center}
+ #bShop{height:40px;padding:0 10px;border-radius:12px}
+ .tb{gap:7px}
+ #bOnline,#bSpin{display:none}
+ /* game card edge-to-edge-ish */
+ .main{padding-left:6px;padding-right:6px}
+ .gamecard{border-radius:18px}
+ .skilltip{display:none!important}
+ /* bottom bar: glass sheet with compact rows */
+ #actions{background:linear-gradient(180deg,rgba(16,26,46,.94),rgba(11,19,34,.98));backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-top:1px solid rgba(110,150,255,.22);box-shadow:0 -14px 40px -10px rgba(0,0,0,.7);padding-top:14px}
+ #runBox{gap:7px}
+ .row2{gap:8px}
+ .row2 .big{height:58px;font-size:18px;border-radius:14px}
+ .row3{grid-template-columns:repeat(3,1fr);gap:6px}
+ .row3 .pw{height:40px;flex-direction:row;gap:4px;font-size:11.5px;border-radius:11px;padding:0 4px;justify-content:center;white-space:nowrap;overflow:hidden;min-width:0;letter-spacing:-.01em}
+ .row3 .pw i{font-style:normal;font-size:15px}
+ .row3 .pw small{font-size:11px;color:#ffd677}
+ #bStart{height:56px;border-radius:14px;font-size:18px}
+ #info{min-height:36px;font-size:13px;border-radius:11px}
+ /* while a round runs: no page scrolling, taps only hop */
+ body.running{overflow:hidden}
+ body.running .stagewrap{touch-action:none}
+ /* toasts sit just above the bottom bar, never over the multiplier */
+ .toast{border-radius:14px}
+}
+@media(max-width:380px){.row3 .pw{font-size:10.5px}.row3 .pw i{font-size:13px}.wl-bal{font-size:14px;padding:0 8px}#bShop{padding:0 8px}.wl-cur{width:20px;height:20px}}
+
+@media(max-width:900px) and (orientation:landscape) and (max-height:520px){
+ .row3 .pw{font-size:0;gap:5px}.row3 .pw i{font-size:15px}.row3 .pw small{font-size:11.5px}
+ .wallet{flex:0 1 340px;margin-right:auto}
+}
 </style>
 
 </head>
@@ -1333,6 +1376,7 @@ function updUI(){
  el.shCost.textContent=money(shieldCost(bet));el.insCost.textContent=money(insCost(bet));el.magCost.textContent=money(magCost(bet));
  el.swShield.classList.toggle('on',!!S.set.shield);el.swIns.classList.toggle('on',!!S.set.ins);el.swMag.classList.toggle('on',!!S.set.mag);
  const running=phase==='run'||phase==='botwait'||phase==='revive'||phase==='raceWait';
+ if(document.body.classList.contains('running')!==running){document.body.classList.toggle('running',running);if(running&&PHONE()&&window.scrollY>0)window.scrollTo({top:0,behavior:'smooth'});setTimeout(resize,30)}
  el.panel.classList.toggle('inroom',!!MP.room);el.panel.classList.toggle('potroom',!!(MP.room&&(roomCfg()||{}).pot));
  $('#runBox .row3').classList.toggle('hidden',!!(R&&R.mode==='race'));
  el.panel.classList.toggle('locked',running||!!TOUR);
@@ -3206,7 +3250,7 @@ function makeIcon(){try{const c=document.createElement('canvas');c.width=c.heigh
 el.betIn.value=r2(S.set.bet||10).toFixed(2);
 prog();missToday();missBadge();updLvl();showIntro();$('#sdTrack').textContent=TRACKS[trackKey()].n;setTimeout(checkAch,1500);placeCfg();resize();camX=-INSET;genLanes();for(let i=0;i<8;i++)fakeFeed();updUI();syncMBet(true);makeIcon();mpBoot();setTimeout(resize,300);
 requestAnimationFrame(t=>{last=t;requestAnimationFrame(loop)});
-window.__cc={MP,joinRoom,leaveRoom,joinNext,ROOMS,skillBonus:(l)=>skillBonus(l),get S(){return S},get P(){return P},get B(){return B},get R(){return R},get T(){return TOUR},get phase(){return phase},get lanes(){return lanes},get cars(){return cars},step,cashOut,startRound,peek,slowmo,luckyEgg,doRevive,finishCrash,doSpin};
+window.__cc={get camX(){return camX},get W(){return W},get H(){return H},get LW(){return LW},get time(){return time},get JUICE(){return JUICE},MP,joinRoom,leaveRoom,joinNext,ROOMS,skillBonus:(l)=>skillBonus(l),get S(){return S},get P(){return P},get B(){return B},get R(){return R},get T(){return TOUR},get phase(){return phase},get lanes(){return lanes},get cars(){return cars},step,cashOut,startRound,peek,slowmo,luckyEgg,doRevive,finishCrash,doSpin};
 })();
 
 </script>
